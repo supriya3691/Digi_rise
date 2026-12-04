@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  
+  body {
+    @apply bg-brand-offWhite text-brand-dark overflow-x-hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F2EDFF;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #712CEB;
+    border-radius: 5px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4925D6;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background: linear-gradient(120deg, #ED1688 0%, #712CEB 50%, #4925D6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(120deg, #712CEB 0%, #3212A8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-gradient-primary {
+    background: linear-gradient(120deg, #ED1688 0%, #712CEB 50%, #4925D6 100%);
+  }
+
+  .bg-gradient-purple-royal {
+    background: linear-gradient(120deg, #712CEB 0%, #3212A8 100%);
+  }
+
+  .bg-gradient-soft {
+    background: linear-gradient(120deg, #FFF0F7 0%, #F2EDFF 100%);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(242, 237, 255, 0.8);
+  }
+
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(242, 237, 255, 0.6);
+  }
+
+  .glow-orb-purple {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(113, 44, 235, 0.15) 0%, rgba(73, 37, 214, 0.05) 50%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .glow-orb-pink {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(237, 22, 136, 0.12) 0%, rgba(255, 240, 247, 0.05) 50%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  /* ========================================================
+     MODERN INTERACTIVE CARD SYSTEM (Spotlight + Gradient Ring)
+     ======================================================== */
+  .card-modern {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.38s ease,
+      background-color 0.38s ease;
+  }
+
+  .card-modern:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 45px -12px var(--card-shadow, rgba(113, 44, 235, 0.22));
+    border-color: transparent;
+  }
+
+  .card-modern-no-lift:hover {
+    transform: none;
+  }
+
+  /* Crisp 2px cursor-tracking gradient border reveal */
+  .card-modern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: radial-gradient(
+      360px circle at var(--mouse-x, 82%) var(--mouse-y, 18%),
+      var(--card-border-start, #ED1688),
+      var(--card-border-mid, #712CEB) 45%,
+      var(--card-border-end, rgba(73, 37, 214, 0.25)) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .card-modern:hover::before {
+    opacity: 1;
+  }
+
+  /* Cursor-following luminous color aura */
+  .card-modern::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(
+        420px circle at var(--mouse-x, 82%) var(--mouse-y, 18%),
+        var(--card-glow-primary, rgba(113, 44, 235, 0.16)),
+        transparent 62%
+      ),
+      radial-gradient(
+        340px circle at 12% 92%,
+        var(--card-glow-secondary, rgba(237, 22, 136, 0.1)),
+        transparent 65%
+      );
+    opacity: 0;
+    transition: opacity 0.38s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card-modern:hover::after {
+    opacity: 1;
+  }
+
+  /* Theme Color Palettes for .card-modern */
+  .card-modern-violet {
+    --card-border-start: #ED1688;
+    --card-border-mid: #712CEB;
+    --card-border-end: rgba(73, 37, 214, 0.28);
+    --card-glow-primary: rgba(113, 44, 235, 0.16);
+    --card-glow-secondary: rgba(237, 22, 136, 0.1);
+    --card-shadow: rgba(113, 44, 235, 0.24);
+  }
+
+  .card-modern-pink {
+    --card-border-start: #ED1688;
+    --card-border-mid: #F43F5E;
+    --card-border-end: rgba(113, 44, 235, 0.28);
+    --card-glow-primary: rgba(237, 22, 136, 0.16);
+    --card-glow-secondary: rgba(113, 44, 235, 0.09);
+    --card-shadow: rgba(237, 22, 136, 0.22);
+  }
+
+  .card-modern-blue {
+    --card-border-start: #38BDF8;
+    --card-border-mid: #4F46E5;
+    --card-border-end: rgba(50, 18, 168, 0.28);
+    --card-glow-primary: rgba(59, 130, 246, 0.16);
+    --card-glow-secondary: rgba(99, 102, 241, 0.1);
+    --card-shadow: rgba(59, 130, 246, 0.22);
+  }
+
+  .card-modern-emerald {
+    --card-border-start: #25D366;
+    --card-border-mid: #10B981;
+    --card-border-end: rgba(18, 140, 126, 0.28);
+    --card-glow-primary: rgba(37, 211, 102, 0.18);
+    --card-glow-secondary: rgba(16, 185, 129, 0.1);
+    --card-shadow: rgba(37, 211, 102, 0.22);
+  }
+}
